@@ -3,7 +3,7 @@ import "./App.css";
 import { API_URL } from "./config";
 import { getToken, saveToken, clearToken, renewToken } from "./session";
 
-import NudgeBar from "./components/NudgeBar.jsx";
+import NudgeMic from "./components/NudgeMic.jsx";
 import AvailabilityForm from "./components/AvailabilityForm";
 import GoogleConnect from "./components/GoogleConnect";
 import AppleConnect from "./components/AppleConnect";
@@ -949,20 +949,8 @@ export default function App() {
 
       <div className="dash-body">
         <main className="dash-main">
-          {/* Nudge inside TimeFrame (Sam, 2026-12-02): demo build only until it's released. */}
-          {import.meta.env.VITE_DEMO === "1" && (
-            <NudgeBar
-              groups={groups}
-              notify={showToast}
-              onBlock={(start, end) => setManualBusy((prev) => [...prev, { start: toLocalInput(start.toISOString()), end: toLocalInput(end.toISOString()) }])}
-              onFind={(p) => {
-                if (p.groupId && p.groupId !== activeGroupId) switchGroup(p.groupId);
-                if (canCustomize && !(activeGroup?.settings && !activeGroup?.is_admin)) changeSettings({ ...settings, meetingLength: p.minutes });
-                setViewMode("week");
-                setViewDate(ymd(p.date));
-              }}
-            />
-          )}
+          {/* Nudge inside TimeFrame (Sam, 2026-12-02): one mic button that opens the real Nudge. Demo build only for now. */}
+          {import.meta.env.VITE_DEMO === "1" && <NudgeMic />}
           <div className="dash-toolbar">
             <div className="dash-range">
               <span className="dash-greeting">{greeting}{activeGroup ? ` · ${activeGroup.name || "Group"}` : ""}</span>

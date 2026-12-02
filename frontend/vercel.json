@@ -1,6 +1,14 @@
 {
   "rewrites": [
     {
+      "source": "/demo",
+      "destination": "https://timeframe-demo.vercel.app/"
+    },
+    {
+      "source": "/demo/:path*",
+      "destination": "https://timeframe-demo.vercel.app/:path*"
+    },
+    {
       "source": "/admin",
       "destination": "https://calender-app-mm4q.onrender.com/admin"
     },
@@ -31,7 +39,7 @@
         },
         {
           "key": "Permissions-Policy",
-          "value": "camera=(), microphone=(), geolocation=(), payment=()"
+          "value": "camera=(), microphone=(self), geolocation=(), payment=()"
         }
       ]
     },

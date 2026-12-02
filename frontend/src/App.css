@@ -1655,3 +1655,33 @@
   .dash-main > .card { margin-bottom: 0.6rem; }
   .side-tabs { position: sticky; top: 68px; z-index: 5; background: var(--bg); padding-top: 0.3rem; }
 }
+
+/* Nudge inside TimeFrame: "Tell TimeFrame…" bar (components/NudgeBar.jsx; Sam, 2026-12-02) */
+.nudge-bar { margin-bottom: 1rem; padding: 0.9rem 1rem !important; display: grid; gap: 0.7rem; }
+.nudge-row { display: flex; align-items: center; gap: 0.5rem; }
+.nudge-spark { font-size: 1.1rem; color: #6366f1; }
+.nudge-row input { flex: 1; min-width: 0; min-height: 44px; border-radius: 12px; border: 1px solid #dfe3f0; padding: 0 0.9rem; font-size: 1rem; background: #fff; }
+.nudge-row input:focus { outline: 2px solid #c7cbff; border-color: #6366f1; }
+.nudge-mic { width: 44px; height: 44px; border-radius: 50%; border: 1px solid #dfe3f0; background: #fff; cursor: pointer; font-size: 1.1rem; }
+.nudge-mic.on { background: #fee2e2; border-color: #f87171; animation: nudge-pulse 1.2s infinite; }
+.nudge-go { min-height: 44px; padding: 0 1.1rem; }
+.nudge-examples { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.nudge-chip { border: 1px solid #e3e6f2; background: #f7f8fd; border-radius: 999px; padding: 0.35rem 0.8rem; font-size: 0.82rem; color: #4b5068; cursor: pointer; }
+.nudge-chip:hover { border-color: #6366f1; color: #3730a3; }
+.nudge-preview { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; padding: 0.7rem 0.8rem; border-radius: 12px; background: #f3f4ff; border: 1px solid #dfe1ff; }
+.nudge-preview strong { flex: 1 1 220px; }
+.nudge-kind { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; padding: 0.2rem 0.55rem; border-radius: 999px; background: #e0e7ff; color: #3730a3; }
+.nudge-kind.k-block { background: #fde68a; color: #78350f; }
+.nudge-kind.k-find { background: #bbf7d0; color: #14532d; }
+.nudge-actions { display: flex; gap: 0.4rem; }
+.nudge-error { margin: 0; color: #9f1239; font-size: 0.9rem; }
+.nudge-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem; }
+.nudge-list li { display: flex; align-items: center; gap: 0.6rem; font-size: 0.88rem; padding: 0.35rem 0.2rem; border-top: 1px solid #eef0f7; }
+.nudge-when { color: #6366f1; font-weight: 600; white-space: nowrap; }
+.nudge-what { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nudge-list a { font-size: 0.8rem; white-space: nowrap; }
+.nudge-x { border: 0; background: none; font-size: 1.2rem; color: #9aa0b5; cursor: pointer; }
+@keyframes nudge-pulse { 0%,100% { box-shadow: 0 0 0 0 rgba(248,113,113,.5); } 50% { box-shadow: 0 0 0 6px rgba(248,113,113,0); } }
+.demo-ribbon { position: fixed; top: 0; left: 0; right: 0; z-index: 9999; text-align: center; font-size: 12px; padding: 3px; background: #7c3aed; color: #fff; }
+.demo-ribbon a { color: #fff; font-weight: 700; margin-left: 6px; }
+@media (max-width: 600px) { .nudge-list a { display: none; } }

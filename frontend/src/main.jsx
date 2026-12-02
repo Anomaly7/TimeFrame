@@ -13,8 +13,17 @@ window.addEventListener('beforeinstallprompt', (e) => {
   window.dispatchEvent(new Event('tf-installable'))
 })
 
-if ('serviceWorker' in navigator && import.meta.env.PROD) {
+// The demo (/demo) never registers the offline cache: it would take over the live site's pages.
+if ('serviceWorker' in navigator && import.meta.env.PROD && import.meta.env.VITE_DEMO !== '1') {
   window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}))
+}
+
+// Demo copy (www.timeframecalender.com/demo): a ribbon so nobody mistakes it for the real site.
+if (import.meta.env.VITE_DEMO === '1') {
+  const r = document.createElement('div')
+  r.className = 'demo-ribbon'
+  r.innerHTML = 'DEMO · new features being tested · same account and data as the real site <a href="/">Real site →</a>'
+  document.body.appendChild(r)
 }
 
 // Back from Google sign-in (#...&importing=1): the server imports the calendar in the background (2026-11-26).

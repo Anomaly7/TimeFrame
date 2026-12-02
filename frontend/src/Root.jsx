@@ -13,6 +13,9 @@ export default function Root({ initial }) {
   const [down, setDown] = useState(initial?.maintenance ? initial : null)
   useEffect(() => onMaintenance(setDown), [])
   if (down) return <Maintenance status={down} />
-  const handle = window.location.pathname.match(HANDLE_PATH)?.[1]
+  // The demo copy lives under /demo/ (VITE_BASE): look at the path after that, so "/demo" isn't read as a handle.
+  const base = import.meta.env.BASE_URL.replace(/\/$/, '')
+  const path = base && window.location.pathname.startsWith(base) ? window.location.pathname.slice(base.length) || '/' : window.location.pathname
+  const handle = path.match(HANDLE_PATH)?.[1]
   return handle ? <BookingPage handle={handle.toLowerCase()} /> : <App />
 }

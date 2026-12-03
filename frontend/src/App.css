@@ -1661,6 +1661,9 @@
   display: grid; place-items: center; color: #fff; font-size: 30px; line-height: 1;
   background: linear-gradient(135deg, #6366f1, #8b5cf6); box-shadow: 0 10px 28px rgba(79, 70, 229, 0.45); transition: transform .15s ease; }
 .nudge-fab:hover { transform: scale(1.06); }
+/* Center the icon exactly: the site's general button styles add padding, min-width and alignment (Sam, 2026-12-03). */
+.nudge-fab { padding: 0 !important; margin: 0; min-width: 0; min-height: 0; display: flex !important; align-items: center; justify-content: center; text-align: center; }
+.nudge-fab svg { display: block; flex: none; margin: 0; }
 .nudge-fab.on { background: #1f2340; }
 .nudge-panel { position: fixed; right: 22px; bottom: 96px; z-index: 899; width: min(420px, calc(100vw - 24px)); height: min(640px, calc(100vh - 130px));
   display: flex; flex-direction: column; border-radius: 20px; overflow: hidden; background: #fff; box-shadow: 0 24px 70px rgba(15, 23, 42, 0.35);

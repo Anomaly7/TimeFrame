@@ -1680,3 +1680,10 @@
 .btn-danger:hover { background: #ad262c; }
 @media (max-width: 420px) { .side-count { display: none; } }   /* the four tab names need the width */
 .card input::placeholder, .modal input::placeholder { color: var(--text-muted); opacity: 1; }
+
+/* Dark mode: white text needs a deeper indigo and red behind it than the ones used for text. */
+@media (prefers-color-scheme: dark) {
+  .seg button.active, .icon-btn.on, .dash-side form .btn-primary, .dash-side .form-actions .btn-primary, .dash-side .groups-new .btn-primary,
+  .dash-main .btn-primary, .modal .btn-primary, .auth-panel .btn-primary { background: #5558e6; border-color: #5558e6; color: #fff; }
+  .bell-dot { background: #c92f35; }
+}

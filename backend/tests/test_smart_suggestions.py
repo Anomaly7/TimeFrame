@@ -59,3 +59,18 @@ def test_weekly_finder_prefers_the_time_free_most_weeks(client):
     best = r["slots"][0]
     assert best["weekday"] == (start + timedelta(days=2)).strftime("%A") and best["time"] == "15:00"
     assert best["free_weeks"] == 4 and r["minutes"] == 60
+
+
+def test_days_that_have_passed_are_never_suggested(client):
+    """The week and month views ask for days before today too; those can show busy time but not free slots."""
+    a, b, c = (signup(client, f"{n}@example.com") for n in ("ana", "ben", "cy"))
+    for who in (a, b, c):
+        client.post("/groups/join?group_id=Past2345", headers=who)
+    gone = _day(-2)
+    _busy(client, a, [(f"{gone}T09:00", f"{gone}T10:00")])
+    url = "/availability/merge?timezone=UTC&group=Past2345&keep_manual=1"
+    past = client.post(url + "&days=3&start_offset=-3", json=[], headers=a).json()
+    assert past["ranked_free_time"] == [] and past["almost_free"] == []
+    assert [x["date"] for x in past["busy_times"]] == [gone.isoformat()]
+    week = client.post(url + "&days=7&start_offset=-3", json=[], headers=a).json()["ranked_free_time"]
+    assert week and min(x["date"] for x in week) >= _day(0).isoformat()

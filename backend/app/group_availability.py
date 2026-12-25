@@ -347,9 +347,9 @@ def merge_users_availability(
     # ---- Compute free time for each requested day ----
     results = []
 
-    for target_date in sorted(date_range):
-        if exclude_weekends and target_date.weekday() >= 5:
-            continue
+    # The week and month views also ask for days before today: those show what was busy, but can't be suggested.
+    open_days = [d for d in sorted(date_range) if d >= today and not (exclude_weekends and d.weekday() >= 5)]
+    for target_date in open_days:
         day_lo = datetime.combine(target_date, time.min, tzinfo=viewer_tz)
         day_hi = day_lo + timedelta(days=1)
         day_busy_count = sum(1 for s, e in merged_busy if s < day_hi and e > day_lo)
@@ -383,9 +383,7 @@ def merge_users_availability(
         for missing in member_ids:
             others = merge_intervals([iv for uid in member_ids if uid != missing for iv in busy_by_member[uid]])
             theirs = busy_by_member[missing]
-            for target_date in sorted(date_range):
-                if exclude_weekends and target_date.weekday() >= 5:
-                    continue
+            for target_date in open_days:
                 for start, end in find_free_time(others, target_date=target_date, day_start=day_start_time,
                                                  day_end=day_end_time, min_minutes=min_minutes, tz=viewer_tz,
                                                  prefer=prefer_order):

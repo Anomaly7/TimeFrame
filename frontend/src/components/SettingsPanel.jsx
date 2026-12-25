@@ -1,3 +1,4 @@
+import Icon from "./Icon";
 const PERIOD_LABELS = {
   morning: ["Morning", "before 12 PM"],
   afternoon: ["Afternoon", "12 – 5 PM"],
@@ -25,7 +26,7 @@ export default function SettingsPanel({ settings, setSettings, readOnly = false,
       <div className="card-title">
         <h2>Settings</h2>
       </div>
-      {note && <p className={`settings-note ${readOnly ? "locked" : ""}`}>{readOnly ? "🔒 " : ""}{note}</p>}
+      {note && <p className={`settings-note ${readOnly ? "locked" : ""}`}>{readOnly && <><Icon name="lock" size={14} /> </>}{note}</p>}
       {error && <p className="error-text">{error}</p>}
 
       <fieldset className="settings-fieldset" disabled={readOnly}>
@@ -36,14 +37,14 @@ export default function SettingsPanel({ settings, setSettings, readOnly = false,
           <ol className="time-prefs-list">
             {settings.timePrefs.map((p, i) => (
               <li key={p} className="time-prefs-item">
-                <span className="time-prefs-rank">{i === 0 ? "👑" : i + 1}</span>
+                <span className="time-prefs-rank">{i === 0 ? <Icon name="crown" size={14} className="best" /> : i + 1}</span>
                 <span>
                   <strong>{PERIOD_LABELS[p][0]}</strong>{" "}
                   <span className="time-prefs-hint">{PERIOD_LABELS[p][1]}</span>
                 </span>
                 <span className="time-prefs-moves">
-                  <button type="button" className="btn-ghost" onClick={() => move(i, -1)} disabled={i === 0} aria-label={`Move ${PERIOD_LABELS[p][0]} up`}>↑</button>
-                  <button type="button" className="btn-ghost" onClick={() => move(i, 1)} disabled={i === settings.timePrefs.length - 1} aria-label={`Move ${PERIOD_LABELS[p][0]} down`}>↓</button>
+                  <button type="button" className="btn-ghost" onClick={() => move(i, -1)} disabled={i === 0} aria-label={`Move ${PERIOD_LABELS[p][0]} up`}><Icon name="up" size={14} /></button>
+                  <button type="button" className="btn-ghost" onClick={() => move(i, 1)} disabled={i === settings.timePrefs.length - 1} aria-label={`Move ${PERIOD_LABELS[p][0]} down`}><Icon name="down" size={14} /></button>
                 </span>
               </li>
             ))}

@@ -1,3 +1,4 @@
+import Icon from "./Icon";
 import { useEffect, useState } from "react";
 import { API_URL } from "../config";
 
@@ -238,8 +239,8 @@ export default function GroupsPanel({ authHeaders, activeGroupId, onSwitch, refr
       {made && (
         <div className={`link-made ${made.copied ? "ok" : ""}`} role="status">
           <div className="link-made-head">
-            <strong>{made.copied ? "✓ Group created · link copied" : "Group created · copy your link"}</strong>
-            <button type="button" className="icon-x" onClick={() => setMade(null)} aria-label="Dismiss">✕</button>
+            <strong>{made.copied ? "Group created · link copied" : "Group created · copy your link"}</strong>
+            <button type="button" className="icon-x" onClick={() => setMade(null)} aria-label="Dismiss"><Icon name="close" size={14} /></button>
           </div>
           <p>{made.copied ? "Paste it anywhere to invite people." : "Your browser blocked automatic copying. Use the button below."}</p>
           <div className="link-made-row">
@@ -252,7 +253,7 @@ export default function GroupsPanel({ authHeaders, activeGroupId, onSwitch, refr
       {error && (
         <div className="notice notice-error" role="alert">
           <span>{error}</span>
-          <button type="button" className="icon-x" onClick={() => setError("")} aria-label="Dismiss">✕</button>
+          <button type="button" className="icon-x" onClick={() => setError("")} aria-label="Dismiss"><Icon name="close" size={14} /></button>
         </div>
       )}
 
@@ -312,7 +313,7 @@ export default function GroupsPanel({ authHeaders, activeGroupId, onSwitch, refr
                     title={copied === g.id ? "Copied!" : "Copy invite link"}
                     aria-label="Copy invite link"
                   >
-                    {copied === g.id ? "✓" : (
+                    {copied === g.id ? <Icon name="check" /> : (
                       <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
                         <path fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1" />
                       </svg>
@@ -336,7 +337,7 @@ export default function GroupsPanel({ authHeaders, activeGroupId, onSwitch, refr
                         setMenuFor(g.id);
                       }}
                     >
-                      ⋯
+                      <Icon name="more" size={18} />
                     </button>
                     {menuFor === g.id && (
                       <>

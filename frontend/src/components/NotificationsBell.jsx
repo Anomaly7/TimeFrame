@@ -1,8 +1,9 @@
+import Icon from "./Icon";
 import { useEffect, useState } from "react";
 import { API_URL } from "../config";
 import { ago } from "../util";
 
-const ICONS = { joined: "👋", booked: "📅", cancelled: "✖️", poll: "🗳️", reminder: "⏰", booking_page: "📥" };
+const ICONS = { joined: "person", booked: "calendar", cancelled: "cancelled", poll: "poll", reminder: "clock", booking_page: "inbox" };
 
 function keyBytes(base64url) {
   const pad = "=".repeat((4 - (base64url.length % 4)) % 4);
@@ -115,7 +116,7 @@ export default function NotificationsBell({ authHeaders, onActivity, notify }) {
             <ul>
               {items.map((n) => (
                 <li key={n.id} className={n.read ? "" : "unread"}>
-                  <span className="bell-icon" aria-hidden="true">{ICONS[n.kind] || "•"}</span>
+                  <span className="bell-icon" aria-hidden="true"><Icon name={ICONS[n.kind] || "calendar"} /></span>
                   <span className="bell-text">{n.text}<small>{ago(n.created_at)}</small></span>
                 </li>
               ))}

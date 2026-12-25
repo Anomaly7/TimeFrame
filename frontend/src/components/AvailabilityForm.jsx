@@ -1,3 +1,4 @@
+import Icon from "./Icon";
 import { useState } from "react";
 import TimeWheelPicker from "./TimeWheelPicker";
 
@@ -68,7 +69,7 @@ export default function AvailabilityForm({ manualBusy, setManualBusy }) {
           />
           <TimeWheelPicker value={startTime} onChange={setStartTime} />
         </div>
-        <span className="arrow">→</span>
+        <span className="arrow">to</span>
         <div className="datetime-group">
           <span className="field-label">Ends</span>
           <input
@@ -94,14 +95,14 @@ export default function AvailabilityForm({ manualBusy, setManualBusy }) {
           {manualBusy.map((b, i) => (
             <li className="chip" key={i}>
               <span>
-                {formatLocal(b.start)} → {formatLocal(b.end)}
+                {formatLocal(b.start)} to {formatLocal(b.end)}
               </span>
               <button
                 className="chip-remove"
                 onClick={() => removeBusy(i)}
                 aria-label="Remove this busy slot"
               >
-                ×
+                <Icon name="close" size={14} />
               </button>
             </li>
           ))}

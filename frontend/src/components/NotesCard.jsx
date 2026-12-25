@@ -1,3 +1,4 @@
+import Icon from "./Icon";
 import { useEffect, useState } from "react";
 import { API_URL } from "../config";
 import { ago } from "../util";
@@ -68,7 +69,7 @@ export default function NotesCard({ authHeaders, group, refreshKey, notify }) {
   return (
     <div className="card">
       <div className="card-title">
-        <h2>💬 Notes</h2>
+        <h2>Notes</h2>
         {data.can_pin && !pinning && (
           <button className="link-btn" onClick={() => { setPinDraft(data.pinned || ""); setPinning(true); }}>
             {data.pinned ? "Edit pin" : "Pin a note"}
@@ -83,7 +84,7 @@ export default function NotesCard({ authHeaders, group, refreshKey, notify }) {
           <button className="btn btn-ghost" type="button" onClick={() => setPinning(false)}>Cancel</button>
         </form>
       ) : data.pinned && (
-        <p className="note-pinned">📌 {data.pinned}</p>
+        <p className="note-pinned"><Icon name="pin" size={14} /> {data.pinned}</p>
       )}
 
       <form className="note-form" onSubmit={post}>
@@ -97,7 +98,7 @@ export default function NotesCard({ authHeaders, group, refreshKey, notify }) {
           <li key={n.id} className={n.mine ? "mine" : ""}>
             <div className="note-meta">
               <strong>{n.author}</strong> <small>{ago(n.created_at)}</small>
-              {n.can_delete && <button className="link-btn muted" onClick={() => remove(n.id)} aria-label="Delete note">✕</button>}
+              {n.can_delete && <button className="link-btn muted" onClick={() => remove(n.id)} aria-label="Delete note"><Icon name="close" size={14} /></button>}
             </div>
             <p>{n.text}</p>
           </li>

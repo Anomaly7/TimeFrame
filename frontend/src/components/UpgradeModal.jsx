@@ -1,3 +1,4 @@
+import Icon from "./Icon";
 import { useState } from "react";
 import { API_URL } from "../config";
 import { showLoader } from "../loading";
@@ -72,7 +73,7 @@ export default function UpgradeModal({ status, authHeaders, onClose, onUpgraded,
   return (
     <div className="modal-backdrop" onClick={onClose}>
       <div className="modal upgrade" role="dialog" aria-modal="true" aria-labelledby="upgrade-title" onClick={(e) => e.stopPropagation()}>
-        <button className="modal-close" onClick={onClose} aria-label="Close">×</button>
+        <button className="modal-close" onClick={onClose} aria-label="Close"><Icon name="close" size={18} /></button>
         <div className="upgrade-head">
           <img src="/favicon.svg" alt="" />
           <div>
@@ -83,7 +84,7 @@ export default function UpgradeModal({ status, authHeaders, onClose, onUpgraded,
 
         {done ? (
           <div className="upgrade-done">
-            <p>🎉 {done}</p>
+            <p>{done}</p>
             <button className="btn btn-primary" onClick={onClose}>Start using Pro</button>
           </div>
         ) : (

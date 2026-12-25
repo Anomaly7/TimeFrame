@@ -22,8 +22,8 @@ if ('serviceWorker' in navigator && import.meta.env.PROD && import.meta.env.VITE
 if (import.meta.env.VITE_DEMO === '1') {
   const r = document.createElement('div')
   r.className = 'demo-ribbon'
-  r.innerHTML = 'DEMO · new features being tested · same account and data as the real site <a href="/">Real site →</a>'
-  document.body.appendChild(r)
+  r.innerHTML = 'Demo on your real account. <a href="/">Real site</a>'
+  document.body.prepend(r)
 }
 
 // Back from Google sign-in (#...&importing=1): the server imports the calendar in the background (2026-11-26).

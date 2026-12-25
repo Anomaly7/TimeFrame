@@ -1,3 +1,4 @@
+import Icon from "./Icon";
 import { useState } from "react";
 import { API_URL } from "../config";
 import { formatSpan, toLocalInputValue } from "../util";
@@ -45,7 +46,7 @@ export default function BookModal({ slot, group, meetingLength = 30, authHeaders
   return (
     <div className="modal-backdrop" onClick={onClose}>
       <div className="modal book-modal" role="dialog" aria-modal="true" aria-label="Book this time" onClick={(e) => e.stopPropagation()}>
-        <button className="modal-close" onClick={onClose} aria-label="Close">×</button>
+        <button className="modal-close" onClick={onClose} aria-label="Close"><Icon name="close" size={18} /></button>
         {done ? (
           <>
             <h2>{group ? "Booked" : "Add it to your calendar"}</h2>

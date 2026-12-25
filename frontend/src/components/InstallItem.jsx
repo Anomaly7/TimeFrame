@@ -31,5 +31,5 @@ export default function InstallItem({ onDone, notify }) {
     notify?.("On iPhone: tap the Share button, then \"Add to Home Screen\".");
   }
 
-  return <button role="menuitem" onClick={install}>📲 Install app</button>;
+  return <button role="menuitem" onClick={install}>Install app</button>;
 }

@@ -1,3 +1,5 @@
+import Icon from "./components/Icon";
+import ClearSchedule from "./components/ClearSchedule";
 import { useState, useEffect, useRef } from "react";
 import "./App.css";
 import { API_URL } from "./config";
@@ -220,13 +222,14 @@ export default function App() {
   const joinSettled = useRef(false);
   // Only the newest calendar request may update the view (a slow older one used to overwrite it).
   const fetchSeq = useRef(0);
-  function showToast(text, kind = "info") {
+  function showToast(text, kind = "info", action = null) {
     clearTimeout(toastTimer.current);
-    setToast({ text, kind });
-    toastTimer.current = setTimeout(() => setToast(null), 7000);
+    setToast({ text, kind, action }); // action: { label, run }, e.g. Undo
+    toastTimer.current = setTimeout(() => setToast(null), action ? 12000 : 7000);
   }
   // Booking a free slot (BookModal) and the booked meetings in view.
   const [bookSlot, setBookSlot] = useState(null);
+  const [confirmClear, setConfirmClear] = useState(false);
   const [bookings, setBookings] = useState([]);
   const [almostFree, setAlmostFree] = useState([]); // free for everyone but one person
   const [planRefresh, setPlanRefresh] = useState(0);
@@ -690,12 +693,20 @@ export default function App() {
   // the session token while leaving the page looking signed in, so nothing
   // loaded afterwards); "Logout" is the separate button for that.
   function clearAll() {
+    const before = manualBusy, groupBefore = activeGroupId;
+    setConfirmClear(false);
     setManualBusy([]);
     localStorage.removeItem("groupId");
     setActiveGroupId(null);
     localStorage.removeItem("manualBusy");
     // An empty list also deletes the saved manual blocks on the server.
     fetchAvailability([], { save: true }).catch((err) => console.error(err));
+    if (!before.length) return showToast("Your schedule is clear.");
+    // Putting the list back saves it again (the effect watching manualBusy).
+    showToast(`Deleted ${before.length} busy time${before.length === 1 ? "" : "s"}.`, "info", {
+      label: "Undo",
+      run: () => { setManualBusy(before); if (groupBefore) switchGroup(groupBefore); },
+    });
   }
   function logout() {
     fetch(`${API_URL}/auth/logout`, {
@@ -730,7 +741,8 @@ export default function App() {
   const toastEl = toast && (
     <div className={`toast toast-${toast.kind}`} role={toast.kind === "error" ? "alert" : "status"}>
       <span>{toast.text}</span>
-      <button type="button" className="icon-x" onClick={() => setToast(null)} aria-label="Dismiss">✕</button>
+      {toast.action && <button type="button" className="toast-action" onClick={() => { setToast(null); toast.action.run(); }}>{toast.action.label}</button>}
+      <button type="button" className="icon-x" onClick={() => setToast(null)} aria-label="Dismiss"><Icon name="close" size={14} /></button>
     </div>
   );
 
@@ -759,7 +771,7 @@ export default function App() {
               <i className="hp-b p1" style={{ gridColumn: 3, gridRow: "1 / 2" }} />
               <i className="hp-b p2" style={{ gridColumn: 3, gridRow: "3 / 5" }} />
               <i className="hp-best" style={{ gridColumn: 4, gridRow: "3 / 5" }}>
-                <b>👑 Best time</b><small>2:00 – 3:00 PM</small>
+                <b><Icon name="crown" size={12} /> Best time</b><small>2 to 3 PM</small>
               </i>
               <i className="hp-b p0" style={{ gridColumn: 4, gridRow: "1 / 2" }} />
               <i className="hp-b p2" style={{ gridColumn: 4, gridRow: "6 / 7" }} />
@@ -863,7 +875,7 @@ export default function App() {
               <span className="dash-avatar">{(displayName || "?").trim().charAt(0).toUpperCase()}</span>
               <span className="dash-user-name">{displayName}</span>
               {isPro && <span className="pro-badge">PRO</span>}
-              <span className="dash-caret" aria-hidden="true">▾</span>
+              <Icon name="down" size={14} className="dash-caret" />
             </button>
           )}
           {menuOpen && (
@@ -881,19 +893,19 @@ export default function App() {
                   <div className="dash-menu-plan">TimeFrame Pro{proLabel ? ` · ${proLabel}` : ""}</div>
                 ) : (
                   <button role="menuitem" className="upgrade-item" onClick={() => { setMenuOpen(false); setUpgrade(null); setUpgrade(""); }}>
-                    ✦ Upgrade to Pro
+                    Upgrade to Pro
                   </button>
                 ))}
                 {!isGuest && (
                   <button role="menuitem" onClick={() => { setMenuOpen(false); isPro ? setBookingPageOpen(true) : setUpgrade("Your own booking page is part of TimeFrame Pro."); }}>
-                    Booking page{isPro ? "" : " ✦"}
+                    Booking page{isPro ? "" : " (Pro)"}
                   </button>
                 )}
                 {billing?.can_manage && (
                   <button role="menuitem" onClick={() => { setMenuOpen(false); openBillingPortal(); }}>Manage billing</button>
                 )}
                 <InstallItem onDone={() => setMenuOpen(false)} notify={showToast} />
-                <button role="menuitem" onClick={() => { setMenuOpen(false); clearAll(); }}>Clear my schedule</button>
+                <button role="menuitem" onClick={() => { setMenuOpen(false); setConfirmClear(true); }}>Clear my schedule…</button>
                 <hr />
                 {isGuest && <div className="dash-menu-plan">Guest · signing out ends this guest visit</div>}
                 <button role="menuitem" className="danger" onClick={() => { setMenuOpen(false); logout(); }}>Sign out</button>
@@ -912,7 +924,7 @@ export default function App() {
       {billingNote && (
         <div className="billing-note" role="status">
           <span>{billingNote}</span>
-          <button className="link-btn" onClick={() => setBillingNote("")} aria-label="Dismiss">×</button>
+          <button className="link-btn" onClick={() => setBillingNote("")} aria-label="Dismiss"><Icon name="close" size={14} /></button>
         </div>
       )}
       {upgrade !== null && (
@@ -935,6 +947,10 @@ export default function App() {
         />
       )}
 
+      {confirmClear && (
+        <ClearSchedule count={manualBusy.length} inGroup={!!activeGroup} onCancel={() => setConfirmClear(false)} onConfirm={clearAll} />
+      )}
+
       {bookSlot && (
         <BookModal
           slot={bookSlot}
@@ -953,8 +969,8 @@ export default function App() {
           {import.meta.env.VITE_DEMO === "1" && <NudgeMic />}
           <div className="dash-toolbar">
             <div className="dash-range">
-              <span className="dash-greeting">{greeting}{activeGroup ? ` · ${activeGroup.name || "Group"}` : ""}</span>
               <h1>{formatRangeLabel(viewMode, viewDate)}</h1>
+              <span className="dash-greeting">{greeting}{activeGroup ? ` · ${activeGroup.name || "Group"}` : ""}</span>
             </div>
             <div className="dash-controls">
               <div className="seg">
@@ -965,9 +981,9 @@ export default function App() {
                 ))}
               </div>
               <div className="dash-nav">
-                <button className="icon-btn" onClick={goToPrevious} aria-label="Previous">‹</button>
+                <button className="icon-btn" onClick={goToPrevious} aria-label="Previous"><Icon name="left" size={18} /></button>
                 <button className="today-btn" onClick={goToToday}>Today</button>
-                <button className="icon-btn" onClick={goToNext} aria-label="Next">›</button>
+                <button className="icon-btn" onClick={goToNext} aria-label="Next"><Icon name="right" size={18} /></button>
               </div>
               <button
                 className={`icon-btn ${settingsOpen ? "on" : ""}`}

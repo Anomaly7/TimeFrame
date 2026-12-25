@@ -1,3 +1,4 @@
+import Icon from "./Icon";
 import { useState } from "react";
 import { API_URL } from "../config";
 import AppleConnect from "./AppleConnect";
@@ -48,7 +49,7 @@ export default function SignInOptions({ notionAvailable, onAuthenticated }) {
   if (open) {
     return (
       <div className="provider-form">
-        <button type="button" className="link-back" onClick={() => setOpen(null)}>← All sign-in options</button>
+        <button type="button" className="link-back" onClick={() => setOpen(null)}><Icon name="left" size={14} /> All sign-in options</button>
         {open === "apple"
           ? <AppleConnect signedIn={false} bare onAuthenticated={onAuthenticated} onCancel={() => setOpen(null)} />
           : <EmailAuth onAuthenticated={onAuthenticated} />}

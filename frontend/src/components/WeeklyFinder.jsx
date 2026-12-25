@@ -1,3 +1,4 @@
+import Icon from "./Icon";
 import { useState } from "react";
 import { API_URL } from "../config";
 
@@ -37,7 +38,7 @@ export default function WeeklyFinder({ authHeaders, group, settings, onBook }) {
 
   return (
     <div className="card">
-      <div className="card-title"><h2>🔁 Weekly meeting</h2></div>
+      <div className="card-title"><h2>Weekly meeting</h2></div>
       <p className="muted-line">The best {settings.meetingLength}-minute slot that repeats every week{group ? " for everyone" : ""}.</p>
       <div className="weekly-controls">
         <select value={weeks} onChange={(e) => { setWeeks(Number(e.target.value)); setResult(null); }} aria-label="How many weeks">
@@ -52,7 +53,7 @@ export default function WeeklyFinder({ authHeaders, group, settings, onBook }) {
           {result.slots.map((s, i) => (
             <li key={`${s.weekday}-${s.time}`}>
               <span>
-                {i === 0 ? "👑 " : ""}<strong>{s.weekday}s</strong> {timeLabel(s.start)}
+                {i === 0 && <><Icon name="crown" size={14} className="best" /> </>}<strong>{s.weekday}s</strong> {timeLabel(s.start)}
                 <br /><small>Free {s.free_weeks} of {s.weeks} weeks</small>
               </span>
               <button className="btn btn-ghost" onClick={() => onBook({ ...s, duration_minutes: result.minutes })}>

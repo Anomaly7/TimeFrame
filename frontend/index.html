@@ -8,8 +8,8 @@
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <meta name="theme-color" content="#5b5ff0" />
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400..800&display=swap" rel="stylesheet" />
+    <meta name="theme-color" content="#4f46e5" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="TimeFrame" />
@@ -26,7 +26,7 @@
       @media (prefers-color-scheme: dark) { .tf-loader { background: #14151f; } }
       .tf-loader.done { opacity: 0; pointer-events: none; }
       .tf-mark { width: 150px; height: 150px; overflow: visible; margin-bottom: -40px; }
-      .tf-mark polygon { stroke: #5b5ff0; stroke-width: 1.1; stroke-linejoin: round; fill: #5b5ff0; fill-opacity: 0;
+      .tf-mark polygon { stroke: #4f46e5; stroke-width: 1.1; stroke-linejoin: round; fill: #4f46e5; fill-opacity: 0;
         stroke-dasharray: 1; stroke-dashoffset: 1; animation: tf-draw 2.4s cubic-bezier(.65,0,.35,1) infinite; }
       @keyframes tf-draw {
         0%   { stroke-dashoffset: 1; fill-opacity: 0; }
@@ -36,10 +36,10 @@
         100% { stroke-dashoffset: 0; fill-opacity: 1; opacity: 0; }
       }
       .tf-bar { width: 160px; height: 4px; border-radius: 999px; background: rgba(91,95,240,.15); overflow: hidden; }
-      .tf-bar span { display: block; height: 100%; width: 40%; border-radius: 999px; background: linear-gradient(90deg, #5b5ff0, #7c3aed);
+      .tf-bar span { display: block; height: 100%; width: 40%; border-radius: 999px; background: #4f46e5;
         animation: tf-slide 1.25s ease-in-out infinite; }
       @keyframes tf-slide { 0% { transform: translateX(-110%); } 100% { transform: translateX(260%); } }
-      .tf-msg { margin: -12px 0 0; min-height: 1.2em; font: 500 14px/1.4 Inter, system-ui, sans-serif; color: #6b6f8c; text-align: center; }
+      .tf-msg { margin: -12px 0 0; min-height: 1.2em; font: 500 14px/1.4 "Hanken Grotesk", system-ui, sans-serif; color: #6b6f8c; text-align: center; }
       .tf-msg:empty { display: none; }
       @media (prefers-reduced-motion: reduce) {
         .tf-mark polygon { animation: none; stroke-dashoffset: 0; fill-opacity: 1; }

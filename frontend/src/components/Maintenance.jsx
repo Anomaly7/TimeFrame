@@ -1,3 +1,4 @@
+import Icon from "./Icon";
 import { useCallback, useEffect, useRef, useState } from "react";
 import "../App.css";
 import { hideLoader } from "../loading";
@@ -109,7 +110,7 @@ export default function Maintenance({ status }) {
           <ul className="mt-facts">
             {until && (
               <li>
-                <span className="mt-ico">⏱</span>
+                <span className="mt-ico"><Icon name="clock" /></span>
                 <div><b>Expected back</b><small>around {timeText(until)}</small></div>
               </li>
             )}
@@ -122,7 +123,7 @@ export default function Maintenance({ status }) {
               <div><b>Your data is safe</b><small>Calendars, groups and settings are untouched.</small></div>
             </li>
             <li>
-              <span className="mt-ico">↻</span>
+              <span className="mt-ico"><Icon name="refresh" /></span>
               <div><b>No need to refresh</b><small>This page opens TimeFrame by itself when it's back.</small></div>
             </li>
           </ul>

@@ -1,3 +1,4 @@
+import Icon from "./Icon";
 const PX_PER_HOUR = 60;
 const PERSON_COLOR_COUNT = 6;
 
@@ -227,7 +228,7 @@ export default function CalendarView({
   const showNowLine = nowMin >= 0 && nowMin <= totalMinutes;
 
   const topFree = eligibleFreeTimes.slice(0, 3);
-  const rankLabel = ["👑 Best free slot", "2nd best free slot", "3rd best free slot"];
+  const rankLabel = ["Best free slot", "2nd best free slot", "3rd best free slot"];
   const showHeaders = mode === "week";
 
   const owners = [...new Set(busyTimes.map((b) => b.owner).filter(Boolean))];
@@ -326,7 +327,7 @@ export default function CalendarView({
                         <span className="block-time">
                           {formatBlockTime(f.start, timezone)} – {formatBlockTime(f.end, timezone)}
                         </span>
-                        <span className="block-sub">{rankLabel[f.rank - 1]}</span>
+                        <span className="block-sub">{f.rank === 1 && <Icon name="crown" size={11} />} {rankLabel[f.rank - 1]}</span>
                       </div>
                     </div>
                   ))}
@@ -380,7 +381,7 @@ export default function CalendarView({
                         title={`Booked: ${b.title} · ${formatBlockTime(b.start, timezone)} – ${formatBlockTime(b.end, timezone)}`}
                       >
                         <div className="block-content">
-                          <span className="block-time">✓ {b.title}</span>
+                          <span className="block-time"><Icon name="check" size={11} /> {b.title}</span>
                           <span className="block-sub">{formatBlockTime(b.start, timezone)} – {formatBlockTime(b.end, timezone)}</span>
                         </div>
                       </div>
@@ -406,7 +407,7 @@ export default function CalendarView({
             {owner === currentUserId ? "You" : ownerLabel(owner, null, ownerNames)}
           </span>
         ))}
-        <span><span className="swatch best-free rank-1" /> 👑 Best free slot</span>
+        <span><span className="swatch best-free rank-1" /> Best free slot</span>
         <span><span className="swatch best-free rank-2" /> 2nd/3rd best</span>
         {bookings.length > 0 && <span><span className="swatch booked" /> Booked</span>}
       </div>

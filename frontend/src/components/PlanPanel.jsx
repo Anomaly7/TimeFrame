@@ -1,3 +1,4 @@
+import Icon from "./Icon";
 import { useEffect, useState } from "react";
 import { API_URL } from "../config";
 import { formatSpan } from "../util";
@@ -51,7 +52,7 @@ export default function PlanPanel({ authHeaders, group, freeTimes, almostFree = 
     <>
       <div className="card plan-next">
         <div className="card-title">
-          <h2>📌 Next meeting</h2>
+          <h2>Next meeting</h2>
           {next && cancelControls(next)}
         </div>
         {next ? (
@@ -75,7 +76,7 @@ export default function PlanPanel({ authHeaders, group, freeTimes, almostFree = 
         <ul className="plan-list">
           {best.map((f, i) => (
             <li key={`${f.start}-${i}`}>
-              <span>{i === 0 ? "👑 " : ""}{formatSpan(f.start, f.end)}</span>
+              <span>{i === 0 && <><Icon name="crown" size={14} className="best" /> </>}{formatSpan(f.start, f.end)}</span>
               <button className="btn btn-ghost" onClick={() => onBook(f)}>{group ? "Book" : "Use"}</button>
             </li>
           ))}

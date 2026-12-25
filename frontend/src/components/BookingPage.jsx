@@ -82,7 +82,7 @@ export default function BookingPage({ handle }) {
         )}
         {page && done && (
           <>
-            <h1 className="bp-title">You're booked ✓</h1>
+            <h1 className="bp-title">You're booked</h1>
             <p className="muted-line"><strong>{done.title}</strong><br />{formatSpan(done.start, done.end)}</p>
             <p className="muted-line">{page.name} has been told. Add it to your calendar:</p>
             <AddToCalendar booking={done} details={`Booked on TimeFrame with ${page.name}`} />

@@ -1,3 +1,4 @@
+import Icon from "./Icon";
 import { useEffect, useState } from "react";
 import { API_URL } from "../config";
 import { formatSpan } from "../util";
@@ -95,7 +96,7 @@ export default function PollsCard({ authHeaders, group, freeTimes, refreshKey, n
   return (
     <div className="card">
       <div className="card-title">
-        <h2>🗳️ Polls</h2>
+        <h2>Polls</h2>
         {canRun && !making && candidates.length >= 2 && (
           <button className="link-btn" onClick={startMaking}>+ New poll</button>
         )}
@@ -155,9 +156,9 @@ export default function PollsCard({ authHeaders, group, freeTimes, refreshKey, n
                     title={o.voters.length ? `Works for: ${o.voters.join(", ")}` : "No votes yet"}
                     aria-pressed={o.mine}
                   >
-                    <span className="poll-check" aria-hidden="true">{o.mine ? "✓" : ""}</span>
+                    <span className="poll-check" aria-hidden="true">{o.mine && <Icon name="check" size={12} />}</span>
                     <span className="poll-time">{formatSpan(o.start, o.end)}</span>
-                    <span className="poll-count">{o.votes}{!poll.closed && o.votes === top && top > 0 ? " 🔥" : ""}{poll.closed && poll.winner === i ? " ✅" : ""}</span>
+                    <span className="poll-count">{o.votes}{!poll.closed && o.votes === top && top > 0 ? " (leading)" : ""}{poll.closed && poll.winner === i ? " (picked)" : ""}</span>
                   </button>
                 </li>
               ))}

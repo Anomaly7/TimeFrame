@@ -5,18 +5,29 @@
   --surface-muted: #f4f5fc;
   --border: #e6e8f4;
   --text: #14152b;
-  --text-muted: #6b6f8c;
+  --text-muted: #5a5e7b;
   --accent: #4f46e5;
   --accent-hover: #4338ca;
   --accent-soft: #ecebff;
   --accent-translucent: rgba(79, 70, 229, 0.16);
-  --danger: #e5484d;
+  --danger: #c92f35;
   --danger-soft: #fdeceb;
   --success: #1a9b6a;
   --success-soft: #e7f7f0;
   --shadow: 0 1px 2px rgba(30, 27, 75, 0.04), 0 12px 32px -10px rgba(30, 27, 75, 0.12);
-  --radius: 16px;
+  --radius: 14px;
   --radius-sm: 10px;
+  --radius-xs: 6px;
+
+  /* The only text sizes in the app (2026-12-24; there used to be 38). */
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.8125rem;
+  --fs-base: 0.875rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.125rem;
+  --fs-xl: 1.375rem;
+  --fs-2xl: 1.625rem;
+  --fs-3xl: 2rem;
 
   /* Timeline: translucent fills with a solid left border and matching
      text color (Apple Calendar-style) - deliberately separate from the
@@ -24,26 +35,26 @@
   --grid-line: #e2e5f2;
   --tl-busy: #d1373d;
   --tl-busy-bg: rgba(229, 72, 77, 0.14);
-  --tl-best: #158a5c;
+  --tl-best: #0f7450;
   --tl-best-bg: rgba(26, 155, 106, 0.14);
 
   /* Per-person colors for busy blocks, so whose time is whose is visible
      at a glance in a group view, not just from the text label. Index 0
      is always "you". */
-  --person-0: #2f6fda;
+  --person-0: #2459b8;
   --person-0-bg: rgba(66, 133, 244, 0.14);
-  --person-1: #c2660d;
+  --person-1: #964c05;
   --person-1-bg: rgba(255, 149, 0, 0.16);
-  --person-2: #7c3aed;
+  --person-2: #6d2fd6;
   --person-2-bg: rgba(124, 58, 237, 0.14);
-  --person-3: #c2266d;
+  --person-3: #a81f5d;
   --person-3-bg: rgba(219, 39, 119, 0.14);
-  --person-4: #0f8a82;
+  --person-4: #0b6d66;
   --person-4-bg: rgba(20, 184, 166, 0.15);
-  --person-5: #b45309;
+  --person-5: #8c4006;
   --person-5-bg: rgba(217, 119, 6, 0.15);
 
-  font-family: "Inter", system-ui, Avenir, Helvetica, Arial, sans-serif;
+  font-family: "Hanken Grotesk", system-ui, sans-serif;
   line-height: 1.5;
   font-weight: 400;
   color-scheme: light dark;
@@ -64,8 +75,8 @@
     --border: #2e3145;
     --text: #edeef7;
     --text-muted: #9698b3;
-    --accent: #8285ff;
-    --accent-hover: #9b9dff;
+    --accent: #9a9cff;
+    --accent-hover: #b3b5ff;
     --accent-soft: #2a2b52;
     --accent-translucent: rgba(130, 133, 255, 0.22);
     --danger: #ff6b6f;

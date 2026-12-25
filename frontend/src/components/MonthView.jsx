@@ -1,3 +1,4 @@
+import Icon from "./Icon";
 const PERSON_COLOR_COUNT = 6;
 const WEEKDAY_LABELS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
@@ -59,7 +60,7 @@ export default function MonthView({
       })
     : freeTimes;
   const topFree = eligibleFreeTimes.slice(0, 3);
-  const rankMarker = ["👑", "2", "3"];
+  const rankMarker = [<Icon key="crown" name="crown" size={14} />, "2", "3"];
 
   const owners = [...new Set(busyTimes.map((b) => b.owner).filter(Boolean))];
   const ownerNames = Object.fromEntries(busyTimes.map((b) => [b.owner, b.owner_name]));
@@ -139,7 +140,7 @@ export default function MonthView({
             {owner === currentUserId ? "You" : ownerNames[owner] || owner.split("@")[0]}
           </span>
         ))}
-        <span>👑 = best free slot that day, ② / ③ = runner-up</span>
+        <span><Icon name="crown" size={13} /> Best free slot in this view; 2 and 3 are the runners-up</span>
       </div>
     </div>
   );

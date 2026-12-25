@@ -1,3 +1,4 @@
+import Icon from "./Icon";
 import { useEffect, useState } from "react";
 import { API_URL } from "../config";
 
@@ -67,7 +68,7 @@ export default function BookingPageSettings({ authHeaders, myName, onClose, onNe
   return (
     <div className="modal-backdrop" onClick={onClose}>
       <div className="modal bp-settings" role="dialog" aria-modal="true" aria-label="Booking page" onClick={(e) => e.stopPropagation()}>
-        <button className="modal-close" onClick={onClose} aria-label="Close">×</button>
+        <button className="modal-close" onClick={onClose} aria-label="Close"><Icon name="close" size={18} /></button>
         <h2>Your booking page</h2>
         <p className="muted-line">People pick one of your free times; it shows up in your Plan tab and bell. They never see your events.</p>
         {saved && page.enabled && (
